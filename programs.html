@@ -1,0 +1,411 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Mayinga Foundation - Programs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles for program dropdowns */
+        details {
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        summary {
+            background-color: #f9f9f9;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #001F3F;
+            display: flex;
+            align-items: center;
+        }
+        summary i {
+            margin-right: 10px;
+            font-size: 1.5em;
+        }
+        details[open] summary {
+            background-color: #001F3F;
+            color: #FFFFFF;
+        }
+        .program-dropdown-content {
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .year-section {
+            margin-bottom: 20px;
+        }
+        .year-section h3 {
+            color: #001F3F;
+            margin-bottom: 10px;
+        }
+        .program-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .program-gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .program-gallery img:hover {
+            opacity: 0.8;
+        }
+        /* Styles for Media Gallery section */
+        .media-gallery {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .media-gallery h2 {
+            color: #001F3F;
+            margin-bottom: 20px;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .video-grid iframe {
+            width: 100%;
+            height: 150px;
+            border-radius: 4px;
+            border: none;
+        }
+        /* Lightbox Modal Styles */
+        #imageModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+        #modalImage {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #bbb;
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -50px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+        }
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        /* Responsive hamburger menu */
+        .menu-toggle {
+            display: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            margin: 0 15px;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                cursor: pointer;
+                color: #FFFFFF;
+                font-size: 1.5em;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #001F3F;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                padding: 10px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lightbox Modal -->
+    <div id="imageModal">
+        <span class="close">&times;</span>
+        <a class="prev">&#10094;</a>
+        <img class="modal-content" id="modalImage">
+        <a class="next">&#10095;</a>
+    </div>
+    <header>
+        <img src="images/logoj.PNG" alt="James Mayinga Foundation Logo" class="logo">
+        <nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="programs.html"><i class="fas fa-handshake"></i> Programs</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="programs-section" id="programs">
+        <h1>Our Programs and Initiatives</h1>
+        <details id="gallery-u19">
+            <summary><i class="fas fa-trophy"></i> James Mayinga U/19 Cup</summary>
+            <div class="program-dropdown-content">
+                <p>Brings together male and female football and netball teams, uniting communities. Broadcast live on SuperSport in 2024, showcasing rural talent. Players scouted for professional teams. 10% of prizes reinvested in local projects.</p>
+                <div class="year-section">
+                    <h3>2022 Tournament</h3>
+                    <div class="program-gallery">
+                        <img src="images/u19-2022-1.jpeg" alt="U/19 Cup 2022 Image 1" onclick="openModal(event, 'u19-2022', 0)">
+                        <img src="images/u19-2022-2.jpeg" alt="U/19 Cup 2022 Image 2" onclick="openModal(event, 'u19-2022', 1)">
+                        <img src="images/u19-2022-3.jpeg" alt="U/19 Cup 2022 Image 3" onclick="openModal(event, 'u19-2022', 2)">
+                        <img src="images/u19-2022-4.jpeg" alt="U/19 Cup 2022 Image 4" onclick="openModal(event, 'u19-2022', 3)">
+                        <img src="images/u19-2022-5.jpeg" alt="U/19 Cup 2022 Image 5" onclick="openModal(event, 'u19-2022', 4)">
+                        <img src="images/u19-2022-6.jpeg" alt="U/19 Cup 2022 Image 6" onclick="openModal(event, 'u19-2022', 5)">
+                        <img src="images/u19-2022-7.jpeg" alt="U/19 Cup 2022 Image 7" onclick="openModal(event, 'u19-2022', 6)">
+                        <img src="images/u19-2022-8.jpeg" alt="U/19 Cup 2022 Image 8" onclick="openModal(event, 'u19-2022', 7)">
+                        <img src="images/u19-2022-9.jpeg" alt="U/19 Cup 2022 Image 9" onclick="openModal(event, 'u19-2022', 8)">
+                        <img src="images/u19-2022-10.jpeg" alt="U/19 Cup 2022 Image 10" onclick="openModal(event, 'u19-2022', 9)">
+                        <img src="images/u19-2022-11.jpeg" alt="U/19 Cup 2022 Image 11" onclick="openModal(event, 'u19-2022', 10)">
+                        <img src="images/u19-2022-12.jpeg" alt="U/19 Cup 2022 Image 12" onclick="openModal(event, 'u19-2022', 11)">
+                    </div>
+                </div>
+                <div class="year-section">
+                    <h3>2023 Tournament</h3>
+                    <div class="program-gallery">
+                        <img src="images/u19-2023-1.jpeg" alt="U/19 Cup 2023 Image 1" onclick="openModal(event, 'u19-2023', 0)">
+                        <img src="images/u19-2023-2.jpeg" alt="U/19 Cup 2023 Image 2" onclick="openModal(event, 'u19-2023', 1)">
+                        <img src="images/u19-2023-3.jpeg" alt="U/19 Cup 2023 Image 3" onclick="openModal(event, 'u19-2023', 2)">
+                        <img src="images/u19-2023-4.jpeg" alt="U/19 Cup 2023 Image 4" onclick="openModal(event, 'u19-2023', 3)">
+                        <img src="images/u19-2023-5.jpeg" alt="U/19 Cup 2023 Image 5" onclick="openModal(event, 'u19-2023', 4)">
+                        <img src="images/u19-2023-6.jpeg" alt="U/19 Cup 2023 Image 6" onclick="openModal(event, 'u19-2023', 5)">
+                        <img src="images/u19-2023-7.jpeg" alt="U/19 Cup 2023 Image 7" onclick="openModal(event, 'u19-2023', 6)">
+                        <img src="images/u19-2023-8.jpeg" alt="U/19 Cup 2023 Image 8" onclick="openModal(event, 'u19-2023', 7)">
+                        <img src="images/u19-2023-9.jpeg" alt="U/19 Cup 2023 Image 9" onclick="openModal(event, 'u19-2023', 8)">
+                        <img src="images/u19-2023-10.jpeg" alt="U/19 Cup 2023 Image 10" onclick="openModal(event, 'u19-2023', 9)">
+                        <img src="images/u19-2023-11.jpeg" alt="U/19 Cup 2023 Image 11" onclick="openModal(event, 'u19-2023', 10)">
+                        <img src="images/u19-2023-12.jpeg" alt="U/19 Cup 2023 Image 12" onclick="openModal(event, 'u19-2023', 11)">
+                    </div>
+                </div>
+                <div class="year-section">
+                    <h3>2024 Tournament</h3>
+                    <div class="program-gallery">
+                        <img src="images/u19-2024-1.jpeg" alt="U/19 Cup 2024 Image 1" onclick="openModal(event, 'u19-2024', 0)">
+                        <img src="images/u19-2024-2.jpeg" alt="U/19 Cup 2024 Image 2" onclick="openModal(event, 'u19-2024', 1)">
+                        <img src="images/u19-2024-3.jpeg" alt="U/19 Cup 2024 Image 3" onclick="openModal(event, 'u19-2024', 2)">
+                        <img src="images/u19-2024-4.jpeg" alt="U/19 Cup 2024 Image 4" onclick="openModal(event, 'u19-2024', 3)">
+                        <img src="images/u19-2024-5.jpeg" alt="U/19 Cup 2024 Image 5" onclick="openModal(event, 'u19-2024', 4)">
+                        <img src="images/u19-2024-6.jpeg" alt="U/19 Cup 2024 Image 6" onclick="openModal(event, 'u19-2024', 5)">
+                        <img src="images/u19-2024-7.jpeg" alt="U/19 Cup 2024 Image 7" onclick="openModal(event, 'u19-2024', 6)">
+                        <img src="images/u19-2024-8.jpeg" alt="U/19 Cup 2024 Image 8" onclick="openModal(event, 'u19-2024', 7)">
+                        <img src="images/u19-2024-9.jpeg" alt="U/19 Cup 2024 Image 9" onclick="openModal(event, 'u19-2024', 8)">
+                        <img src="images/u19-2024-10.jpeg" alt="U/19 Cup 2024 Image 10" onclick="openModal(event, 'u19-2024', 9)">
+                        <img src="images/u19-2024-11.jpeg" alt="U/19 Cup 2024 Image 11" onclick="openModal(event, 'u19-2024', 10)">
+                        <img src="images/u19-2024-12.jpeg" alt="U/19 Cup 2024 Image 12" onclick="openModal(event, 'u19-2024', 11)">
+                    </div>
+                </div>
+            </div>
+        </details>
+        <details id="gallery-conservation">
+            <summary><i class="fas fa-leaf"></i> Conservation Through Sport</summary>
+            <div class="program-dropdown-content">
+                <p>In collaboration with SANPARKS, GKEPF and its member reserves: “Uniting Conservation with Communities Through Sport.”</p>
+                <div class="program-gallery">
+                    <img src="images/conservation1.jpg" alt="Conservation Image 1" onclick="openModal(event, 'conservation', 0)">
+                    <img src="images/conservation2.jpg" alt="Conservation Image 2" onclick="openModal(event, 'conservation', 1)">
+                    <img src="images/conservation3.jpg" alt="Conservation Image 3" onclick="openModal(event, 'conservation', 2)">
+                    <img src="images/conservation4.jpg" alt="Conservation Image 4" onclick="openModal(event, 'conservation', 3)">
+                    <img src="images/conservation5.jpg" alt="Conservation Image 5" onclick="openModal(event, 'conservation', 4)">
+                    <img src="images/conservation6.jpg" alt="Conservation Image 6" onclick="openModal(event, 'conservation', 5)">
+                    <img src="images/conservation7.jpg" alt="Conservation Image 7" onclick="openModal(event, 'conservation', 6)">
+                    <img src="images/conservation8.jpg" alt="Conservation Image 8" onclick="openModal(event, 'conservation', 7)">
+                    <img src="images/conservation9.jpg" alt="Conservation Image 9" onclick="openModal(event, 'conservation', 8)">
+                    <img src="images/conservation10.jpg" alt="Conservation Image 10" onclick="openModal(event, 'conservation', 9)">
+                    <img src="images/conservation11.jpg" alt="Conservation Image 11" onclick="openModal(event, 'conservation', 10)">
+                    <img src="images/conservation12.jpg" alt="Conservation Image 12" onclick="openModal(event, 'conservation', 11)">
+                </div>
+            </div>
+        </details>
+        <details id="gallery-adopt">
+            <summary><i class="fas fa-heart"></i> Adopt a School Community Empowerment</summary>
+            <div class="program-dropdown-content">
+                <p>Empowering schools and communities through adoption and support initiatives.</p>
+                <div class="program-gallery">
+                    <img src="images/adopt1.jpg" alt="Adopt Image 1" onclick="openModal(event, 'adopt', 0)">
+                    <img src="images/adopt2.jpg" alt="Adopt Image 2" onclick="openModal(event, 'adopt', 1)">
+                    <img src="images/adopt3.jpg" alt="Adopt Image 3" onclick="openModal(event, 'adopt', 2)">
+                    <img src="images/adopt4.jpg" alt="Adopt Image 4" onclick="openModal(event, 'adopt', 3)">
+                    <img src="images/adopt5.jpg" alt="Adopt Image 5" onclick="openModal(event, 'adopt', 4)">
+                    <img src="images/adopt6.jpg" alt="Adopt Image 6" onclick="openModal(event, 'adopt', 5)">
+                    <img src="images/adopt7.jpg" alt="Adopt Image 7" onclick="openModal(event, 'adopt', 6)">
+                    <img src="images/adopt8.jpg" alt="Adopt Image 8" onclick="openModal(event, 'adopt', 7)">
+                    <img src="images/adopt9.jpg" alt="Adopt Image 9" onclick="openModal(event, 'adopt', 8)">
+                    <img src="images/adopt10.jpg" alt="Adopt Image 10" onclick="openModal(event, 'adopt', 9)">
+                    <img src="images/adopt11.jpg" alt="Adopt Image 11" onclick="openModal(event, 'adopt', 10)">
+                    <img src="images/adopt12.jpg" alt="Adopt Image 12" onclick="openModal(event, 'adopt', 11)">
+                </div>
+            </div>
+        </details>
+        <details id="gallery-neuro">
+            <summary><i class="fas fa-brain"></i> Neuro-Life Coach Mentorship</summary>
+            <div class="program-dropdown-content">
+                <p>Mentorship program providing neuro-life coaching to empower youth and individuals with mental resilience and personal growth strategies.</p>
+                <div class="program-gallery">
+                    <img src="images/neuro1.jpg" alt="Neuro Image 1" onclick="openModal(event, 'neuro', 0)">
+                    <img src="images/neuro2.jpg" alt="Neuro Image 2" onclick="openModal(event, 'neuro', 1)">
+                    <img src="images/neuro3.jpg" alt="Neuro Image 3" onclick="openModal(event, 'neuro', 2)">
+                    <img src="images/neuro4.jpg" alt="Neuro Image 4" onclick="openModal(event, 'neuro', 3)">
+                    <img src="images/neuro5.jpg" alt="Neuro Image 5" onclick="openModal(event, 'neuro', 4)">
+                    <img src="images/neuro6.jpg" alt="Neuro Image 6" onclick="openModal(event, 'neuro', 5)">
+                    <img src="images/neuro7.jpg" alt="Neuro Image 7" onclick="openModal(event, 'neuro', 6)">
+                    <img src="images/neuro8.jpg" alt="Neuro Image 8" onclick="openModal(event, 'neuro', 7)">
+                    <img src="images/neuro9.jpg" alt="Neuro Image 9" onclick="openModal(event, 'neuro', 8)">
+                    <img src="images/neuro10.jpg" alt="Neuro Image 10" onclick="openModal(event, 'neuro', 9)">
+                    <img src="images/neuro11.jpg" alt="Neuro Image 11" onclick="openModal(event, 'neuro', 10)">
+                    <img src="images/neuro12.jpg" alt="Neuro Image 12" onclick="openModal(event, 'neuro', 11)">
+                </div>
+            </div>
+        </details>
+        <section class="media-gallery">
+            <h2>Media Gallery</h2>
+            <p>Videos showcasing the James Mayinga U/19 Cup tournament.</p>
+            <div class="video-grid">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="U/19 Cup Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="U/19 Cup Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="U/19 Cup Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_4" title="U/19 Cup Video 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_5" title="U/19 Cup Video 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+        <div class="partners">
+            <h2>Our Partners</h2>
+            <ul>
+                <li><i class="fas fa-handshake"></i> Greater Kruger Environmental Protection Foundation (GKEPF) and its member reserves</li>
+                <li><i class="fas fa-handshake"></i> South African National Parks (SANPARKS)</li>
+            </ul>
+        </div>
+    </section>
+    <footer>
+        &copy; 2025 James Mayinga Foundation. All rights reserved.
+    </footer>
+    <script>
+        // Hamburger menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+        // Image Modal Functions
+        const galleries = {
+            'u19-2022': [
+                'images/u19-2022-1.jpeg', 'images/u19-2022-2.jpeg', 'images/u19-2022-3.jpeg', 'images/u19-2022-4.jpeg',
+                'images/u19-2022-5.jpeg', 'images/u19-2022-6.jpeg', 'images/u19-2022-7.jpeg', 'images/u19-2022-8.jpeg',
+                'images/u19-2022-9.jpeg', 'images/u19-2022-10.jpeg', 'images/u19-2022-11.jpeg', 'images/u19-2022-12.jpeg'
+            ],
+            'u19-2023': [
+                'images/u19-2023-1.jpeg', 'images/u19-2023-2.jpeg', 'images/u19-2023-3.jpeg', 'images/u19-2023-4.jpeg',
+                'images/u19-2023-5.jpeg', 'images/u19-2023-6.jpeg', 'images/u19-2023-7.jpeg', 'images/u19-2023-8.jpeg',
+                'images/u19-2023-9.jpeg', 'images/u19-2023-10.jpeg', 'images/u19-2023-11.jpeg', 'images/u19-2023-12.jpeg'
+            ],
+            'u19-2024': [
+                'images/u19-2024-1.jpeg', 'images/u19-2024-2.jpeg', 'images/u19-2024-3.jpeg', 'images/u19-2024-4.jpeg',
+                'images/u19-2024-5.jpeg', 'images/u19-2024-6.jpeg', 'images/u19-2024-7.jpeg', 'images/u19-2024-8.jpeg',
+                'images/u19-2024-9.jpeg', 'images/u19-2024-10.jpeg', 'images/u19-2024-11.jpeg', 'images/u19-2024-12.jpeg'
+            ],
+            'conservation': [
+                'images/conservation1.jpg', 'images/conservation2.jpg', 'images/conservation3.jpg', 'images/conservation4.jpg',
+                'images/conservation5.jpg', 'images/conservation6.jpg', 'images/conservation7.jpg', 'images/conservation8.jpg',
+                'images/conservation9.jpg', 'images/conservation10.jpg', 'images/conservation11.jpg', 'images/conservation12.jpg'
+            ],
+            'adopt': [
+                'images/adopt1.jpg', 'images/adopt2.jpg', 'images/adopt3.jpg', 'images/adopt4.jpg',
+                'images/adopt5.jpg', 'images/adopt6.jpg', 'images/adopt7.jpg', 'images/adopt8.jpg',
+                'images/adopt9.jpg', 'images/adopt10.jpg', 'images/adopt11.jpg', 'images/adopt12.jpg'
+            ],
+            'neuro': [
+                'images/neuro1.jpg', 'images/neuro2.jpg', 'images/neuro3.jpg', 'images/neuro4.jpg',
+                'images/neuro5.jpg', 'images/neuro6.jpg', 'images/neuro7.jpg', 'images/neuro8.jpg',
+                'images/neuro9.jpg', 'images/neuro10.jpg', 'images/neuro11.jpg', 'images/neuro12.jpg'
+            ]
+        };
+        let currentGallery = '';
+        let currentIndex = 0;
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.querySelector('.close');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        function openModal(event, galleryKey, index) {
+            event.stopPropagation();
+            currentGallery = galleryKey;
+            currentIndex = index;
+            modal.style.display = 'block';
+            modalImg.src = galleries[currentGallery][currentIndex];
+        }
+        closeBtn.onclick = () => modal.style.display = 'none';
+        prevBtn.onclick = () => {
+            currentIndex = (currentIndex - 1 + galleries[currentGallery].length) % galleries[currentGallery].length;
+            modalImg.src = galleries[currentGallery][currentIndex];
+        };
+        nextBtn.onclick = () => {
+            currentIndex = (currentIndex + 1) % galleries[currentGallery].length;
+            modalImg.src = galleries[currentGallery][currentIndex];
+        };
+        window.onclick = (event) => {
+            if (event.target === modal) modal.style.display = 'none';
+        };
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
